@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Skins Tracker">
+  <meta name="theme-color" content="#101216">
+  <meta name="description" content="Controle local da sua carteira de skins de CS2.">
+  <title>CS2 Skins Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>SKINS TRACKER</strong><small>CS2 PORTFOLIO</small></div></div>
+      <nav class="app-nav">
+        <a class="nav-link active" href="#dashboard" data-view="dashboard" aria-label="Visão geral"><span>▦</span><b>Início</b></a>
+        <a class="nav-link" href="#inventory" data-view="inventory" aria-label="Inventário"><span>▤</span><b>Skins</b></a>
+        <a class="nav-link" href="#activity" data-view="activity" aria-label="Atividade"><span>↕</span><b>Histórico</b></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-pill"><i></i> Dados armazenados neste dispositivo</div>
+        <p>CS2 SKINS TRACKER <span>v0.1.0</span></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">STEAM COMMUNITY MARKET</div><h1 id="page-title">Visão geral</h1></div>
+        <div class="top-actions">
+          <span class="currency-tag">₴ UAH</span>
+          <button class="btn btn-primary" id="add-item-top">＋ Adicionar skin</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-label">VALOR DE MERCADO</div><div class="stat-value" id="stat-market">₴ 0,00</div><div class="stat-foot">Estimativa pelo menor preço anunciado</div></article>
+          <article class="stat-card"><div class="stat-label">TOTAL INVESTIDO</div><div class="stat-value" id="stat-invested">₴ 0,00</div><div class="stat-foot">Custo informado nas compras</div></article>
+          <article class="stat-card"><div class="stat-label">RESULTADO NÃO REALIZADO</div><div class="stat-value" id="stat-profit">₴ 0,00</div><div class="stat-foot" id="stat-profit-pct">0,00% sobre o investimento</div></article>
+          <article class="stat-card"><div class="stat-label">VALOR LÍQUIDO ESTIMADO</div><div class="stat-value" id="stat-net">₴ 0,00</div><div class="stat-foot">Após taxa estimada de <span id="fee-label">15%</span></div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Minha carteira</h2></div><button class="btn btn-secondary" id="refresh-prices">↻ Atualizar preços</button></div>
+        <div class="panel">
+          <div class="panel-toolbar"><div><strong>Itens acompanhados</strong><small id="dashboard-count">Nenhuma skin cadastrada</small></div><button class="text-btn" data-goto="inventory">Ver inventário →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ITEM</th><th>QUANTIDADE</th><th>PREÇO ATUAL</th><th>CUSTO TOTAL</th><th>RESULTADO</th></tr></thead><tbody id="dashboard-table"><tr><td colspan="5" class="empty">Sua carteira ainda está vazia. Adicione uma skin para começar.</td></tr></tbody></table></div>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><strong>Valores indicativos</strong><p>Os preços vêm do endpoint público não oficial do Steam Community Market. O menor preço anunciado não garante venda imediata nem representa necessariamente o valor líquido recebido.</p></div></div>
+      </section>
+
+      <section class="view" id="view-inventory">
+        <div class="section-heading"><div><div class="eyebrow">SEUS ATIVOS</div><h2>Inventário de skins</h2></div><div class="inline-actions"><button class="btn btn-secondary" id="import-steam">⇩ Importar da Steam</button><button class="btn btn-primary" id="add-item">＋ Adicionar skin</button></div></div>
+        <div class="panel">
+          <div class="panel-toolbar inventory-toolbar"><input id="inventory-search" class="search" placeholder="Buscar por nome da skin…"><span id="inventory-count" class="muted">0 itens</span></div>
+          <div class="table-wrap"><table><thead><tr><th>ITEM</th><th>QTD.</th><th>PREÇO ATUAL</th><th>PREÇO PAGO / UN.</th><th>LUCRO / PREJUÍZO</th><th></th></tr></thead><tbody id="inventory-table"><tr><td colspan="6" class="empty">Nenhum item cadastrado.</td></tr></tbody></table></div>
+        </div>
+        <p class="subtle-note">A importação lê apenas inventários públicos. O custo de aquisição não é fornecido pela Steam e deverá ser preenchido manualmente.</p>
+      </section>
+
+      <section class="view" id="view-activity">
+        <div class="section-heading"><div><div class="eyebrow">REGISTROS</div><h2>Atividade recente</h2></div></div>
+        <div class="panel"><div class="panel-toolbar"><strong>Histórico de preços consultados</strong><small>Registros salvos localmente</small></div>
+          <div class="table-wrap"><table><thead><tr><th>DATA</th><th>ITEM</th><th>MENOR PREÇO</th><th>MEDIANA</th><th>VOLUME</th></tr></thead><tbody id="activity-table"><tr><td colspan="5" class="empty">Ainda não há consultas registradas.</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>Feito para acompanhar sua carteira CS2.</span><span>Steam Market · Ucrânia · UAH</span></footer>
+    </main>
+  </div>
+
+  <dialog id="item-dialog" class="modal">
+    <form id="item-form">
+      <div class="modal-head"><div><div class="eyebrow">CARTEIRA</div><h2 id="dialog-title">Adicionar skin</h2></div><button type="button" class="icon-btn" data-close>✕</button></div>
+      <input type="hidden" id="item-id">
+      <label>Nome exato no Steam Market<input id="item-name" required placeholder="AK-47 | Redline (Field-Tested)"></label>
+      <div class="form-row">
+        <label>Quantidade<input id="item-quantity" type="number" min="1" step="1" value="1" required></label>
+        <label>Preço pago por unidade (₴)<input id="item-cost" type="number" min="0" step="0.01" placeholder="0,00" required></label>
+      </div>
+      <div class="form-row">
+        <label>Data da compra<input id="item-date" type="date"></label>
+        <label>Observação<input id="item-notes" placeholder="Opcional"></label>
+      </div>
+      <p class="form-hint">Use o nome exato do item como aparece no Mercado da Comunidade. Para itens importados, confira o nome e informe seu custo.</p>
+      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Salvar skin</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="import-dialog" class="modal">
+    <form id="import-form">
+      <div class="modal-head"><div><div class="eyebrow">STEAM COMMUNITY</div><h2>Importar inventário</h2></div><button type="button" class="icon-btn" data-close>✕</button></div>
+      <label>SteamID64<input id="steam-id" inputmode="numeric" placeholder="7656119xxxxxxxxxx" required></label>
+      <p class="form-hint">O perfil e o inventário precisam estar públicos. A importação adiciona skins que ainda não estão cadastradas; o custo inicial fica em ₴ 0,00.</p>
+      <div id="import-status" class="status-line"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close>Cancelar</button><button class="btn btn-primary" type="submit" id="import-submit">Buscar inventário</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/db.js"></script>
+  <script src="js/steam.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
