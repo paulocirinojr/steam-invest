@@ -1,4 +1,4 @@
-const CACHE = "cs2-skins-tracker-v4";
+const CACHE = "cs2-skins-tracker-v5";
 const CORE = ["./", "./index.html", "./css/styles.css", "./js/db.js", "./js/steam.js", "./js/app.js", "./manifest.json", "./assets/icon.svg"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE))));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))));

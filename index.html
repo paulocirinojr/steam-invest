@@ -42,8 +42,8 @@
         <div class="stats-grid">
           <article class="stat-card"><div class="stat-label">VALOR DE MERCADO</div><div class="stat-value" id="stat-market">₴ 0,00</div><div class="stat-foot">Estimativa pelo menor preço anunciado</div></article>
           <article class="stat-card"><div class="stat-label">TOTAL INVESTIDO</div><div class="stat-value" id="stat-invested">₴ 0,00</div><div class="stat-foot">Custo informado nas compras</div></article>
-          <article class="stat-card"><div class="stat-label">RESULTADO NÃO REALIZADO</div><div class="stat-value" id="stat-profit">₴ 0,00</div><div class="stat-foot" id="stat-profit-pct">0,00% sobre o investimento</div></article>
-          <article class="stat-card"><div class="stat-label">VALOR LÍQUIDO ESTIMADO</div><div class="stat-value" id="stat-net">₴ 0,00</div><div class="stat-foot">Após taxa estimada de <span id="fee-label">15%</span></div></article>
+          <article class="stat-card"><div class="stat-label">RESULTADO NÃO REALIZADO</div><div class="stat-value" id="stat-profit">₴ 0,00</div><div class="stat-foot" id="stat-profit-pct">0,00% sobre o investimento · líquido de taxas</div></article>
+          <article class="stat-card"><div class="stat-label">VALOR LÍQUIDO ESTIMADO</div><div class="stat-value" id="stat-net">₴ 0,00</div><div class="stat-foot">Lucro e valor líquido descontam <span id="fee-label">15%</span> estimados</div></article>
         </div>
 
         <div class="section-heading"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Minha carteira</h2></div><button class="btn btn-secondary" id="refresh-prices">↻ Atualizar preços</button></div>
@@ -51,7 +51,7 @@
           <div class="panel-toolbar"><div><strong>Itens acompanhados</strong><small id="dashboard-count">Nenhuma skin cadastrada</small></div><button class="text-btn" data-goto="inventory">Ver inventário →</button></div>
           <div class="table-wrap"><table><thead><tr><th>ITEM</th><th>QUANTIDADE</th><th>PREÇO ATUAL</th><th>CUSTO TOTAL</th><th>RESULTADO</th></tr></thead><tbody id="dashboard-table"><tr><td colspan="5" class="empty">Sua carteira ainda está vazia. Adicione uma skin para começar.</td></tr></tbody></table></div>
         </div>
-        <div class="notice"><span>ⓘ</span><div><strong>Valores indicativos</strong><p>Os preços vêm do endpoint público não oficial do Steam Community Market. O menor preço anunciado não garante venda imediata nem representa necessariamente o valor líquido recebido.</p></div></div>
+        <div class="notice"><span>ⓘ</span><div><strong>Valores indicativos</strong><p>Os preços vêm do endpoint público não oficial do Steam Community Market. O preço exibido é bruto. O lucro e o valor líquido estimado descontam 15% de taxas (5% Steam + 10% CS2); o valor efetivo pode variar por arredondamentos e regras da Steam.</p></div></div>
       </section>
 
       <section class="view" id="view-inventory">

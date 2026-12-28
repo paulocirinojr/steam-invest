@@ -2,7 +2,7 @@ const $ = selector => document.querySelector(selector);
 const money = value => new Intl.NumberFormat("uk-UA", { style: "currency", currency: "UAH" }).format(Number(value || 0));
 const dateLabel = value => value ? new Date(value).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
-const FEE_RATE = 0.15; // Estimativa padrão: configure/valide conforme as regras atuais da Steam.
+const FEE_RATE = 0.15; // Taxa combinada estimada: 5% Steam + 10% CS2.
 let toastTimer;
 let lastPriceError = null;
 
@@ -14,8 +14,10 @@ function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
 function currentPrice(item) { return Number(item.lowestPrice ?? 0); }
+function netUnitPrice(item) { return Math.round((currentPrice(item) * (1 - FEE_RATE) + Number.EPSILON) * 100) / 100; }
+function netTotal(item) { return netUnitPrice(item) * Number(item.quantity || 1); }
 function costTotal(item) { return Number(item.unitCost || 0) * Number(item.quantity || 1); }
-function result(item) { return currentPrice(item) * Number(item.quantity || 1) - costTotal(item); }
+function result(item) { return netTotal(item) - costTotal(item); }
 function signedMoney(value) { return `${value >= 0 ? "+" : "−"}${money(Math.abs(value))}`; }
 function describePriceError(item, err) {
   return {
@@ -60,13 +62,14 @@ async function render() {
   const prices = await DB.allPrices();
   const market = items.reduce((sum, x) => sum + currentPrice(x) * x.quantity, 0);
   const invested = items.reduce((sum, x) => sum + costTotal(x), 0);
-  const profit = market - invested;
+  const net = items.reduce((sum, x) => sum + netTotal(x), 0);
+  const profit = net - invested;
   $("#stat-market").textContent = money(market);
   $("#stat-invested").textContent = money(invested);
   $("#stat-profit").textContent = signedMoney(profit);
   $("#stat-profit").className = `stat-value ${profit >= 0 ? "positive" : "negative"}`;
   $("#stat-profit-pct").textContent = `${invested ? (profit / invested * 100).toFixed(2).replace(".", ",") : "0,00"}% sobre o investimento`;
-  $("#stat-net").textContent = money(market * (1 - FEE_RATE));
+  $("#stat-net").textContent = money(net);
   $("#fee-label").textContent = `${(FEE_RATE * 100).toFixed(0)}%`;
   $("#dashboard-count").textContent = `${items.length} ${items.length === 1 ? "item cadastrado" : "itens cadastrados"}`;
   const top = [...items].sort((a,b) => Math.abs(result(b)) - Math.abs(result(a))).slice(0, 8);
