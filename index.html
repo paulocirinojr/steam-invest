@@ -25,7 +25,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="local-pill"><i></i> Dados armazenados neste dispositivo</div>
-        <p>CS2 SKINS TRACKER <span>v0.1.0</span></p>
+        <p>CS2 SKINS TRACKER <span>v0.2.1</span></p>
       </div>
     </aside>
 
@@ -67,6 +67,11 @@
         <div class="section-heading"><div><div class="eyebrow">REGISTROS</div><h2>Atividade recente</h2></div></div>
         <div class="panel"><div class="panel-toolbar"><strong>Histórico de preços consultados</strong><small>Registros salvos localmente</small></div>
           <div class="table-wrap"><table><thead><tr><th>DATA</th><th>ITEM</th><th>MENOR PREÇO</th><th>MEDIANA</th><th>VOLUME</th></tr></thead><tbody id="activity-table"><tr><td colspan="5" class="empty">Ainda não há consultas registradas.</td></tr></tbody></table></div>
+        </div>
+        <div class="panel diagnostic-panel" id="price-diagnostics" hidden>
+          <div class="panel-toolbar"><div><strong>Diagnóstico da última falha</strong><small id="diagnostic-code">Código: —</small></div><button class="btn btn-primary" id="copy-diagnostics">Copiar detalhes</button></div>
+          <p id="diagnostic-summary" class="diagnostic-summary">Nenhuma falha registrada.</p>
+          <p class="subtle-note">Copie os detalhes e cole na conversa para identificarmos a causa. Nenhum dado da sua carteira é incluído.</p>
         </div>
       </section>
 

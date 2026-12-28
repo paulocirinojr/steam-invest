@@ -4,6 +4,7 @@ const dateLabel = value => value ? new Date(value).toLocaleString("pt-BR", { dat
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
 const FEE_RATE = 0.15; // Estimativa padrão: configure/valide conforme as regras atuais da Steam.
 let toastTimer;
+let lastPriceError = null;
 
 function toast(message) {
   const el = $("#toast"); el.textContent = message; el.classList.add("show");
@@ -16,6 +17,43 @@ function currentPrice(item) { return Number(item.lowestPrice ?? 0); }
 function costTotal(item) { return Number(item.unitCost || 0) * Number(item.quantity || 1); }
 function result(item) { return currentPrice(item) * Number(item.quantity || 1) - costTotal(item); }
 function signedMoney(value) { return `${value >= 0 ? "+" : "−"}${money(Math.abs(value))}`; }
+function describePriceError(item, err) {
+  return {
+    occurredAt: new Date().toISOString(),
+    item: item.marketHashName,
+    name: err?.name || "Error",
+    message: err?.message || String(err),
+    code: err?.code || "UNCLASSIFIED",
+    status: err?.status ?? null,
+    url: err?.url || "https://steamcommunity.com/market/priceoverview/",
+    userAgent: navigator.userAgent,
+    likelyCors: err?.code === "FETCH_FAILED" || err instanceof TypeError
+  };
+}
+function renderDiagnostics() {
+  const panel = $("#price-diagnostics");
+  if (!panel) return;
+  if (!lastPriceError) { panel.hidden = true; return; }
+  panel.hidden = false;
+  $("#diagnostic-summary").textContent = `${lastPriceError.item}: ${lastPriceError.message}`;
+  $("#diagnostic-code").textContent = `Código: ${lastPriceError.code}${lastPriceError.status ? ` · HTTP ${lastPriceError.status}` : ""}`;
+}
+async function copyDiagnostics() {
+  if (!lastPriceError) return;
+  const report = JSON.stringify(lastPriceError, null, 2);
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(report);
+    else throw new Error("Clipboard indisponível");
+    toast("Detalhes do erro copiados. Pode colar aqui na conversa.");
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = report; field.setAttribute("readonly", "");
+    field.style.position = "fixed"; field.style.opacity = "0";
+    document.body.appendChild(field); field.select();
+    const copied = document.execCommand("copy"); field.remove();
+    toast(copied ? "Detalhes copiados. Pode colar aqui na conversa." : "Não foi possível copiar. Faça uma captura desta tela.");
+  }
+}
 
 async function render() {
   const items = await DB.allItems();
@@ -96,6 +134,8 @@ async function refreshPrices() {
   if (!items.length) return toast("Adicione ou importe skins primeiro.");
   const button = $("#refresh-prices"); button.disabled = true; button.textContent = "Consultando…";
   let ok = 0, failed = 0;
+  lastPriceError = null;
+  renderDiagnostics();
   try {
     for (const item of items) {
       try {
@@ -109,11 +149,10 @@ async function refreshPrices() {
         ok++;
       } catch (err) {
         failed++;
-        console.warn("Falha ao consultar", item.marketHashName, err);
-        if (String(err).toLowerCase().includes("failed to fetch") || err instanceof TypeError) {
-          toast("A Steam pode estar bloqueando a consulta direta por CORS. Veja o aviso no README.");
-          break;
-        }
+        lastPriceError = describePriceError(item, err);
+        console.error("Falha ao consultar preço:", lastPriceError, err);
+        renderDiagnostics();
+        if (lastPriceError.likelyCors) break;
       }
       await new Promise(resolve => setTimeout(resolve, 3500));
     }
@@ -121,7 +160,11 @@ async function refreshPrices() {
     button.disabled = false; button.textContent = "↻ Atualizar preços";
     await render();
   }
-  toast(`${ok} preço(s) atualizado(s)${failed ? ` · ${failed} falha(s)` : ""}.`);
+  if (failed && lastPriceError?.likelyCors) {
+    toast("A consulta foi bloqueada pelo navegador ou pela Steam. Abra Histórico para ver os detalhes.");
+  } else {
+    toast(`${ok} preço(s) atualizado(s)${failed ? ` · ${failed} falha(s)` : ""}.`);
+  }
 }
 async function importInventory(event) {
   event.preventDefault();
@@ -155,6 +198,7 @@ document.addEventListener("click", async event => {
   if (goto) showView(goto.dataset.goto);
   if (event.target.closest("#add-item") || event.target.closest("#add-item-top")) openItem();
   if (event.target.closest("#refresh-prices")) refreshPrices();
+  if (event.target.closest("#copy-diagnostics")) copyDiagnostics();
   if (event.target.closest("#import-steam")) { $("#import-status").textContent = ""; $("#import-dialog").showModal(); }
   const edit = event.target.closest("[data-edit]");
   if (edit) openItem(await DB.getItem(edit.dataset.edit));

@@ -64,3 +64,10 @@ button{ -webkit-appearance:none; }
   .inline-actions .btn{font-size:9px;padding:8px 6px}
 }
 @media(display-mode:standalone){body{padding-top:0}.main{padding-top:calc(14px + env(safe-area-inset-top))}}
+
+/* Diagnóstico de consulta Steam */
+.diagnostic-panel { margin-top: 16px; border: 1px solid rgba(255, 184, 77, .35); }
+.diagnostic-panel[hidden] { display: none; }
+.diagnostic-summary { margin: 0; padding: 0 18px 10px; color: var(--text, #e8eaf0); overflow-wrap: anywhere; }
+.diagnostic-panel .subtle-note { padding: 0 18px 16px; margin: 0; }
+@media (max-width: 640px) { .diagnostic-panel .panel-toolbar { align-items: flex-start; gap: 12px; } .diagnostic-panel .btn { white-space: nowrap; } }
