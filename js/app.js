@@ -75,7 +75,7 @@ async function render() {
   const top = [...items].sort((a,b) => Math.abs(result(b)) - Math.abs(result(a))).slice(0, 8);
   $("#dashboard-table").innerHTML = top.length ? top.map(x => `<tr>
     <td><div class="item-name">${escapeHTML(x.marketHashName)}</div><div class="item-sub">${escapeHTML(x.notes || "CS2 · Steam Market")}</div></td>
-    <td>${x.quantity}</td><td>${x.lowestPrice == null ? "—" : money(x.lowestPrice)}</td><td>${money(costTotal(x))}</td>
+    <td>${x.quantity}</td><td>${x.lowestPrice == null ? "—" : money(x.lowestPrice)}</td><td>${money(costTotal(x))}</td><td>${x.lowestPrice == null ? "—" : money(currentPrice(x) * Number(x.quantity || 1))}</td>
     <td class="${result(x)>=0?"positive":"negative"}">${x.lowestPrice == null ? "Sem cotação" : signedMoney(result(x))}</td></tr>`).join("") : '<tr><td colspan="5" class="empty">Sua carteira ainda está vazia. Adicione uma skin para começar.</td></tr>';
   renderInventory(items);
   renderActivity(prices, items);
