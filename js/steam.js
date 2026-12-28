@@ -1,8 +1,9 @@
-/* Integração direta com endpoints públicos não oficiais da Steam.
-   Se o navegador bloquear por CORS, não há proxy oculto: a interface informa a falha. */
+/* Consulta preços no endpoint público não oficial da Steam via proxy CORS.
+   O proxy só encaminha a requisição; os dados de carteira continuam locais. */
 const Steam = (() => {
   const APP_ID = 730;
   const CURRENCY_UAH = 18;
+  const CORS_PROXY = "https://proxy.cors.dev/";
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
   function parsePrice(raw) {
@@ -28,14 +29,16 @@ const Steam = (() => {
       currency: String(CURRENCY_UAH),
       market_hash_name: marketHashName
     });
+    const steamUrl = url.toString();
+    const requestUrl = `${CORS_PROXY}${steamUrl}`;
     let response;
     try {
-      response = await fetch(url.toString(), { method: "GET", mode: "cors", credentials: "omit" });
+      response = await fetch(requestUrl, { method: "GET", mode: "cors", credentials: "omit" });
     } catch (cause) {
       const error = new Error(cause?.message || "Falha de rede ao consultar a Steam.");
       error.name = cause?.name || "FetchError";
       error.code = "FETCH_FAILED";
-      error.url = url.toString();
+      error.url = requestUrl;
       error.cause = cause;
       throw error;
     }
@@ -43,7 +46,7 @@ const Steam = (() => {
       const error = new Error(`Steam respondeu HTTP ${response.status} ${response.statusText || ""}`.trim());
       error.code = "HTTP_ERROR";
       error.status = response.status;
-      error.url = url.toString();
+      error.url = requestUrl;
       throw error;
     }
     let data;
@@ -52,14 +55,14 @@ const Steam = (() => {
       const error = new Error(`A Steam respondeu, mas o conteúdo não é JSON válido: ${cause?.message || cause}`);
       error.code = "INVALID_JSON";
       error.status = response.status;
-      error.url = url.toString();
+      error.url = requestUrl;
       throw error;
     }
     if (!data.success) {
       const error = new Error("A Steam respondeu, mas não retornou preço para este item.");
       error.code = "NO_PRICE";
       error.status = response.status;
-      error.url = url.toString();
+      error.url = requestUrl;
       throw error;
     }
     return {
