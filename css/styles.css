@@ -71,3 +71,7 @@ button{ -webkit-appearance:none; }
 .diagnostic-summary { margin: 0; padding: 0 18px 10px; color: var(--text, #e8eaf0); overflow-wrap: anywhere; }
 .diagnostic-panel .subtle-note { padding: 0 18px 16px; margin: 0; }
 @media (max-width: 640px) { .diagnostic-panel .panel-toolbar { align-items: flex-start; gap: 12px; } .diagnostic-panel .btn { white-space: nowrap; } }
+
+/* Histórico de preços */
+.chart-panel{margin:0 0 28px}.chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.chart-controls{display:flex;gap:7px}.chart-controls select{background:#11151a;color:var(--text);border:1px solid #343b47;border-radius:6px;padding:8px 9px;font-size:11px;max-width:150px}.chart-body{padding:12px 14px 8px}.chart-body svg{display:block;width:100%;height:auto;min-height:150px;overflow:visible}.chart-grid{stroke:#303743;stroke-width:1;stroke-dasharray:3 5}.chart-axis{fill:#8b95a4;font-size:10px}.chart-line{fill:none;stroke:#22c8e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-area{fill:url(#chartFill)}.chart-dot{fill:#ffb52e;stroke:#101216;stroke-width:2}.chart-empty{fill:#8b95a4;font-size:13px}.chart-tooltip{fill:var(--text);font-size:11px;font-weight:700}
+@media(max-width:700px){.chart-toolbar{align-items:flex-start;flex-direction:column}.chart-controls{width:100%}.chart-controls select:first-child{flex:1;max-width:none}.chart-controls select:last-child{width:100px}.chart-body{padding:8px 8px 4px}.chart-body svg{min-height:130px}}

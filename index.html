@@ -25,7 +25,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="local-pill"><i></i> Dados armazenados neste dispositivo</div>
-        <p>CS2 SKINS TRACKER <span>v0.2.2</span></p>
+        <p>CS2 SKINS TRACKER <span>v0.2.5</span></p>
       </div>
     </aside>
 
@@ -45,6 +45,11 @@
           <article class="stat-card"><div class="stat-label">RESULTADO NÃO REALIZADO</div><div class="stat-value" id="stat-profit">₴ 0,00</div><div class="stat-foot" id="stat-profit-pct">0,00% sobre o investimento · líquido de taxas</div></article>
           <article class="stat-card"><div class="stat-label">VALOR LÍQUIDO ESTIMADO</div><div class="stat-value" id="stat-net">₴ 0,00</div><div class="stat-foot">Lucro e valor líquido descontam <span id="fee-label">15%</span> estimados</div></article>
         </div>
+
+        <section class="panel chart-panel" aria-label="Histórico de preços">
+          <div class="panel-toolbar chart-toolbar"><div><strong>Evolução de preço</strong><small id="chart-caption">O histórico começa a ser formado a cada atualização.</small></div><div class="chart-controls"><select id="chart-item" aria-label="Selecionar skin"><option value="">Selecione uma skin</option></select><select id="chart-range" aria-label="Período"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="all">Tudo</option></select></div></div>
+          <div class="chart-body"><svg id="price-chart" viewBox="0 0 640 230" role="img" aria-label="Gráfico do histórico de preço"><text x="320" y="112" text-anchor="middle" class="chart-empty">Atualize os preços para começar a criar o histórico.</text></svg></div>
+        </section>
 
         <div class="section-heading"><div><div class="eyebrow">ACOMPANHAMENTO</div><h2>Minha carteira</h2></div><button class="btn btn-secondary" id="refresh-prices">↻ Atualizar preços</button></div>
         <div class="panel">
